@@ -535,7 +535,7 @@ mark.hl{background-size:100% 100%;transition:none}.od>span{transition:none}
 .dx-bar .p small{display:none}
 }
 
-/* 첫 화면 오퍼: 99만 원 상당 → 99,000원, 매월 10개 업체 */
+/* 첫 화면 오퍼: 99,000원, 매월 10개 업체 */
 .dx-hero{padding-top:104px}.dx-hero h1{font-size:clamp(34px,5vw,66px)}.dx-lead{margin-top:22px}
 .dx-offer{margin-top:36px;width:min(760px,100%);padding:30px 36px 26px;border-radius:28px;background:rgba(16,16,16,.78);border:1px solid rgba(233,86,35,.6);box-shadow:0 0 0 6px rgba(233,86,35,.08),0 40px 100px rgba(0,0,0,.6);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 .dx-offer .t{margin:0;font-size:clamp(17px,1.8vw,21px);color:#D9D9D9;letter-spacing:-0.03em}.dx-offer .t b{color:#fff;font-weight:700;background:linear-gradient(transparent 62%,rgba(233,86,35,.55) 62%)}
@@ -834,8 +834,8 @@ footer{padding-left:20px!important;padding-right:20px!important}
 <h1 class="dx-un">지금 잘못하고 있는 것들을,<br>분야별로 <mark class="hl hl-d">짚어드립니다</mark><span class="hq-period">.</span></h1>
 <p class="dx-lead dx-un">네이버 블로그 16년, 30곳 넘는 업체의 매출을 올린 대표가 직접 진단합니다.</p>
 <div class="dx-offer dx-un">
-<p class="t"><b>99만 원 상당</b>의 1:1 컨설팅급 진단 보고서를</p>
-<p class="pr"><span class="was">990,000<small>원</small></span><span class="ar" aria-hidden="true">→</span><span class="now">99,000<small>원</small></span></p>
+<p class="t"><b>1:1 컨설팅급</b> 진단 보고서를</p>
+<p class="pr"><span class="now">99,000<small>원</small></span></p>
 <div class="b"><p class="lm"><span class="hq-live"></span>매월 <b>10개 업체</b>에만</p><a href="#apply" class="dx-cta hq-btn hq-cta">선착순 신청하기</a></div>
 </div>
 <a href="#check" class="dx-down dx-un" aria-label="아래로">내 블로그도 해당되는지 체크해 보기 <span aria-hidden="true">↓</span></a>
@@ -945,7 +945,7 @@ footer{padding-left:20px!important;padding-right:20px!important}
 </div>
 </section>
 <footer style="background:#0A0A0A;color:#8A8A8A;border-top:1px solid #1C1C1C;padding:64px 32px 0;overflow:hidden">
-<p style="max-width:1160px;margin:0 auto 32px;font-size:12px;color:#6E6E6E">이 페이지의 보고서 화면과 진단 예시, 문장, 키워드, 숫자는 양식을 보여드리기 위한 예시입니다. 99만 원은 같은 범위를 1:1 컨설팅으로 진행할 때의 기준 금액입니다.</p>
+<p style="max-width:1160px;margin:0 auto 32px;font-size:12px;color:#6E6E6E">이 페이지의 보고서 화면과 진단 예시, 문장, 키워드, 숫자는 양식을 보여드리기 위한 예시입니다.</p>
 <div style="max-width:1160px;margin:0 auto;display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;font-size:14px;line-height:1.9">
 <div>
 <p style="margin:0;color:#fff;font-size:16px;font-weight:500;letter-spacing:-0.02em">당신의 일을, 당신의 언어로.</p>
@@ -1171,7 +1171,8 @@ if(mq.addEventListener)mq.addEventListener('change',f);else if(mq.addListener)mq
 (function(){var K='cw_path',N={'/':'메인','/medical/':'병원','/business/':'기업','/guide/':'견적 가이드','/diagnosis/':'블로그 진단'};
 function get(){try{var a=JSON.parse(sessionStorage.getItem(K)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
 try{var a=get(),p=location.pathname.replace(/index\.html$/,'');if(a[a.length-1]!==p){a.push(p);if(a.length>10)a=a.slice(-10);sessionStorage.setItem(K,JSON.stringify(a))}}catch(e){}
-window.cwPath=function(){var a=get();if(!a.length)return '';return ' | 경로: '+a.map(function(x){return N[x]||x}).join(' → ')}})();
+try{if(/[?&]utm_/.test(location.search)&&!sessionStorage.getItem('cw_src'))sessionStorage.setItem('cw_src',location.search.slice(0,200))}catch(e){}
+window.cwPath=function(){var a=get(),u='';try{u=sessionStorage.getItem('cw_src')||''}catch(e){}if(u&&location.search.indexOf('utm_')<0)u=' | 유입: '+u;else u='';if(!a.length)return u;return ' | 경로: '+a.map(function(x){return N[x]||x}).join(' → ')+u}})();
 /* 메인: 견적 폼을 쓰는 동안에는 하단 고정 바를 내려 폼을 가리지 않게 */
 (function(){var bar=document.querySelector('.cw-mbar'),card=document.querySelector('#contact .cw-formcard');if(!bar||!card||!('IntersectionObserver' in window))return;
 new IntersectionObserver(function(es){bar.classList.toggle('cw-away',es[0].isIntersecting)},{rootMargin:'-30% 0px -30% 0px'}).observe(card)})();
